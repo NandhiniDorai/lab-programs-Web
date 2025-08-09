@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Guess the number game</h2>
+    <input type="number"  id="mainInput" placeholder="Enter your num">
+    <button onclick="playGame()">Guess</button>
+    <br><br>
+    <p id="feedback"></p>
+    <br><br>
+    <p id="attempt"></p>
+    <script>
+        let target=Math.floor(Math.random()*100)+1;
+        let count=0;
+        function playGame(){
+            let guess=parseInt(document.getElementById("mainInput").value); 
+            count++;
+            if(guess<target){
+                document.getElementById("feedback").innerText="TOO LOW";    
+
+            } else if(guess>target){
+                document.getElementById("feedback").innerText="TOO HIGH";    
+            }else{
+                document.getElementById("feedback").innerText="CORRECT!";    
+                document.getElementById("attempt").innerText="You guessed it in"+count+"attempts";    
+            }
+            
+        }
+    </script>
+</body>
+</html>
